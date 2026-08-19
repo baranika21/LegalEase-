@@ -1,0 +1,139 @@
+/* ================= RESET ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* ================= BODY ================= */
+
+body{
+background:linear-gradient(135deg,#5B3DF5,#7B68EE);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* ================= CONTAINER ================= */
+
+.logout-container{
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+/* ================= CARD ================= */
+
+.logout-card{
+background:#fff;
+width:450px;
+padding:50px 40px;
+text-align:center;
+border-radius:25px;
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+animation:fadeIn .6s ease;
+}
+
+/* ================= ICON ================= */
+
+.icon{
+width:100px;
+height:100px;
+margin:auto;
+margin-bottom:25px;
+background:#E8FFF1;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:48px;
+}
+
+/* ================= TITLE ================= */
+
+.logout-card h1{
+font-size:30px;
+color:#333;
+margin-bottom:15px;
+}
+
+/* ================= TEXT ================= */
+
+.logout-card p{
+color:#666;
+font-size:16px;
+margin-bottom:12px;
+line-height:1.6;
+}
+
+/* ================= BUTTON ================= */
+
+.login-btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 35px;
+background:#5B3DF5;
+color:#fff;
+text-decoration:none;
+border-radius:12px;
+font-weight:600;
+transition:.3s;
+}
+
+.login-btn:hover{
+background:#4A2EE8;
+transform:translateY(-3px);
+box-shadow:0 10px 20px rgba(91,61,245,.3);
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:600px){
+
+.logout-card{
+
+width:100%;
+padding:35px 25px;
+
+}
+
+.logout-card h1{
+
+font-size:24px;
+
+}
+
+.icon{
+
+width:80px;
+height:80px;
+font-size:40px;
+
+}
+
+}

@@ -1,0 +1,660 @@
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+font-family:'Poppins',sans-serif;
+
+}
+
+body{
+
+background:#EEF2FF;
+
+}
+
+.container{
+
+display:flex;
+
+}
+
+/* Sidebar */
+
+.sidebar{
+
+width:260px;
+
+height:100vh;
+
+position:fixed;
+
+background:linear-gradient(180deg,#4F46E5,#7C3AED);
+
+padding:30px 20px;
+
+color:white;
+
+}
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+margin-bottom:45px;
+
+}
+
+.logo img{
+
+width:55px;
+
+}
+
+.logo h2{
+
+font-size:28px;
+
+}
+
+.sidebar ul{
+
+list-style:none;
+
+}
+
+.sidebar li{
+
+margin:12px 0;
+
+}
+
+.sidebar a{
+
+display:flex;
+
+gap:15px;
+
+align-items:center;
+
+padding:15px;
+
+text-decoration:none;
+
+color:white;
+
+border-radius:15px;
+
+transition:.3s;
+
+}
+
+.sidebar li.active a,
+
+.sidebar a:hover{
+
+background:rgba(255,255,255,.18);
+
+}
+
+/* Main */
+
+.content{
+
+margin-left:260px;
+
+padding:40px;
+
+width:100%;
+
+}
+
+.topbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:40px;
+
+}
+
+.profile{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+background:white;
+
+padding:10px 20px;
+
+border-radius:50px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.profile img{
+
+width:50px;
+
+height:50px;
+
+border-radius:50%;
+
+}
+
+/* Upload Card */
+
+.upload-card{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:white;
+
+padding:45px;
+
+border-radius:30px;
+
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+
+}
+
+.left{
+
+width:55%;
+
+}
+
+.left h2{
+
+font-size:36px;
+
+color:#4F46E5;
+
+margin-bottom:15px;
+
+}
+
+.left p{
+
+line-height:28px;
+
+margin-bottom:35px;
+
+color:#555;
+
+}
+
+.drop-area{
+
+border:3px dashed #7C3AED;
+
+border-radius:25px;
+
+padding:60px;
+
+text-align:center;
+
+background:#F8FAFF;
+
+transition:.3s;
+
+}
+
+.drop-area:hover{
+
+background:#EEF2FF;
+
+transform:translateY(-6px);
+
+}
+
+.drop-area i{
+
+font-size:70px;
+
+color:#7C3AED;
+
+margin-bottom:20px;
+
+}
+
+.drop-area h3{
+
+font-size:28px;
+
+margin-bottom:15px;
+
+}
+
+.drop-area label{
+
+display:inline-block;
+
+padding:15px 35px;
+
+background:linear-gradient(135deg,#4F46E5,#7C3AED);
+
+color:white;
+
+border-radius:40px;
+
+cursor:pointer;
+
+margin-top:15px;
+
+margin-bottom:20px;
+
+transition:.3s;
+
+}
+
+.drop-area label:hover{
+
+transform:scale(1.05);
+
+}
+
+.drop-area small{
+
+display:block;
+
+color:#777;
+
+}
+
+.right img{
+
+width:430px;
+
+animation:float 4s infinite ease-in-out;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+/*================ FILE PREVIEW =================*/
+
+.file-preview{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-top:25px;
+
+padding:18px 22px;
+
+background:white;
+
+border-radius:18px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+display:none;
+
+}
+
+.file-left{
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+}
+
+.file-left i{
+
+font-size:42px;
+
+color:#E53935;
+
+}
+
+.file-left h4{
+
+margin-bottom:5px;
+
+color:#333;
+
+}
+
+.file-left p{
+
+color:#777;
+
+font-size:14px;
+
+}
+
+#removeFile{
+
+width:45px;
+
+height:45px;
+
+border:none;
+
+border-radius:50%;
+
+background:#ffebee;
+
+color:#E53935;
+
+cursor:pointer;
+
+font-size:18px;
+
+transition:.3s;
+
+}
+
+#removeFile:hover{
+
+background:#E53935;
+
+color:white;
+
+transform:rotate(90deg);
+
+}
+
+/*================ Progress =================*/
+
+.progress-area{
+
+height:12px;
+
+background:#ddd;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-top:25px;
+
+display:none;
+
+}
+
+.progress-bar{
+
+width:0;
+
+height:100%;
+
+background:linear-gradient(90deg,#4F46E5,#7C3AED);
+
+transition:.3s;
+
+}
+
+/*================ Button =================*/
+
+.analyze-btn{
+
+margin-top:30px;
+
+padding:16px 45px;
+
+border:none;
+
+border-radius:40px;
+
+background:linear-gradient(135deg,#4F46E5,#7C3AED);
+
+color:white;
+
+font-size:17px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.analyze-btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 12px 25px rgba(79,70,229,.35);
+
+}
+/*================ OPTIONS =================*/
+
+.options{
+
+margin-top:35px;
+
+background:#F8FAFF;
+
+padding:25px;
+
+border-radius:20px;
+
+}
+
+.options h3{
+
+margin-bottom:20px;
+
+color:#4F46E5;
+
+}
+
+.option-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+}
+
+.option-grid label{
+
+background:white;
+
+padding:15px 18px;
+
+border-radius:15px;
+
+cursor:pointer;
+
+box-shadow:0 5px 15px rgba(0,0,0,.06);
+
+transition:.3s;
+
+}
+
+.option-grid label:hover{
+
+transform:translateY(-4px);
+
+}
+
+.option-grid input{
+
+margin-right:10px;
+
+accent-color:#6D28D9;
+
+}
+
+/*================ INFO =================*/
+
+.info-grid{
+
+margin-top:35px;
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:20px;
+
+}
+
+.info-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 12px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.info-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.info-card i{
+
+font-size:38px;
+
+color:#6D28D9;
+
+margin-bottom:18px;
+
+}
+
+.info-card h4{
+
+margin-bottom:10px;
+
+}
+
+.info-card p{
+
+font-size:14px;
+
+color:#666;
+
+line-height:24px;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.upload-card{
+
+flex-direction:column;
+
+}
+
+.left{
+
+width:100%;
+
+}
+
+.right{
+
+margin-top:30px;
+
+}
+
+.right img{
+
+width:320px;
+
+}
+
+.option-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.info-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+.success{
+    background:#dcfce7;
+    color:#166534;
+    padding:15px 20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    font-weight:600;
+    border-left:5px solid #22c55e;
+}
+
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+    padding:15px 20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    font-weight:600;
+    border-left:5px solid #ef4444;
+}
+
+.upload-note{
+    margin-top:15px;
+    text-align:center;
+    color:#666;
+    font-size:14px;
+}
+
+.upload-note i{
+    color:#6c4df6;
+    margin-right:5px;
+}
